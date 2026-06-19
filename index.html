@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSGCAS Recommendation Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====================================================
+       ONBOARDING / PREFERENCE QUIZ CONTAINER
+       ==================================================== -->
+  <main id="onboarding-container">
+    <div class="quiz-card-wrapper">
+      <div class="quiz-card">
+        
+        <!-- Header -->
+        <header class="quiz-header">
+          <div class="quiz-logo">
+            <!-- College Shield / Compass SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 22h20L12 2zm0 3.99L18.8 19H5.2L12 5.99zM12 17c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1zm0-8c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1z"/>
+            </svg>
+            PSGCAS <span>Hub</span>
+          </div>
+          <p class="quiz-subtitle">Personalized onboarding for incoming freshers</p>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-bar-container" id="quiz-progress-bar">
+          <div class="progress-bar-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <!-- Quiz Forms -->
+        <form id="onboarding-form" onsubmit="event.preventDefault();">
+          
+          <!-- STEP 1: Basic Info -->
+          <div class="quiz-step active" data-step="1">
+            <h2>Welcome to PSGCAS! Let's start with your details</h2>
+            
+            <div class="input-group">
+              <label for="student-name" class="input-label">What is your name?</label>
+              <input type="text" id="student-name" class="text-input" placeholder="Enter your full name" required autocomplete="off">
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Select your Department / Stream</label>
+              <div class="options-grid">
+                <label class="option-card">
+                  <input type="radio" name="department" value="Computer Applications (BCA) / Computer Science" required>
+                  <span class="option-icon">💻</span>
+                  <span class="option-label">Computing & IT</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="department" value="Commerce & Accounting">
+                  <span class="option-icon">📈</span>
+                  <span class="option-label">Commerce</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="department" value="Management Studies (BBA)">
+                  <span class="option-icon">👔</span>
+                  <span class="option-label">Management</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="department" value="Basic Sciences (Maths/Physics/Chemistry)">
+                  <span class="option-icon">🔬</span>
+                  <span class="option-label">Basic Sciences</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="department" value="Life Sciences (Micro/Biotech/Nutrition)">
+                  <span class="option-icon">🌱</span>
+                  <span class="option-label">Life Sciences</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="department" value="Arts, Humanities & Languages">
+                  <span class="option-icon">🎨</span>
+                  <span class="option-label">Arts & Humanities</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Living & Goals -->
+          <div class="quiz-step" data-step="2">
+            <h2>Campus Residency & Academic Intentions</h2>
+
+            <div class="input-group">
+              <label class="input-label">Are you a Hosteller or a Day Scholar?</label>
+              <div class="options-grid">
+                <label class="option-card">
+                  <input type="radio" name="residency" value="Hosteller" required>
+                  <span class="option-icon">🏢</span>
+                  <span class="option-label">Hostel Resident</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="residency" value="Day Scholar">
+                  <span class="option-icon">🚌</span>
+                  <span class="option-label">Day Scholar / Commuter</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">What is your primary goal after graduation?</label>
+              <div class="options-grid">
+                <label class="option-card">
+                  <input type="radio" name="goals" value="Placements" required>
+                  <span class="option-icon">💼</span>
+                  <span class="option-label">Corporate Placement</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="goals" value="Higher Studies">
+                  <span class="option-icon">🎓</span>
+                  <span class="option-label">Higher Education (PG/MBA)</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="goals" value="Entrepreneurship">
+                  <span class="option-icon">💡</span>
+                  <span class="option-label">Start a Business / Startup</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="goals" value="Research">
+                  <span class="option-icon">🔍</span>
+                  <span class="option-label">Scientific Research / PhD</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: Interests -->
+          <div class="quiz-step" data-step="3">
+            <h2>Select your Interests & Passions (Select all that apply)</h2>
+            
+            <div class="input-group">
+              <div class="options-grid">
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Coding">
+                  <span class="option-icon">💻</span>
+                  <span class="option-label">Coding & Technology</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Entrepreneurship">
+                  <span class="option-icon">🚀</span>
+                  <span class="option-label">Innovation & Startups</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Music & Dance">
+                  <span class="option-icon">🎵</span>
+                  <span class="option-label">Music & Dance</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Acting & Drama">
+                  <span class="option-icon">🎭</span>
+                  <span class="option-label">Dramatics & Theatre</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Sports">
+                  <span class="option-icon">⚽</span>
+                  <span class="option-label">Sports & Athletics</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Social Work">
+                  <span class="option-icon">🤝</span>
+                  <span class="option-label">Community Service</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Astronomy & Science">
+                  <span class="option-icon">🌌</span>
+                  <span class="option-label">Space & Astronomy</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Books & Reading">
+                  <span class="option-icon">📚</span>
+                  <span class="option-label">Literary & Reading</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Cybersecurity">
+                  <span class="option-icon">🔒</span>
+                  <span class="option-label">Cybersecurity</span>
+                </label>
+                <label class="option-card">
+                  <input type="checkbox" name="interests" value="Creative Arts">
+                  <span class="option-icon">🎨</span>
+                  <span class="option-label">Fine Arts & Painting</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Lifestyle Preferences -->
+          <div class="quiz-step" data-step="4">
+            <h2>Campus Vibe Preferences</h2>
+            
+            <div class="input-group">
+              <label class="input-label">How do you prefer to spend your free hours?</label>
+              <div class="options-grid">
+                <label class="option-card">
+                  <input type="radio" name="vibe" value="Socialize" required>
+                  <span class="option-icon">☕</span>
+                  <span class="option-label">Chatting at Cafeterias</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="vibe" value="Read">
+                  <span class="option-icon">📖</span>
+                  <span class="option-label">Quiet Reading in Library</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="vibe" value="Active">
+                  <span class="option-icon">🏃</span>
+                  <span class="option-label">Playing Sports / Gymming</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="vibe" value="Learn">
+                  <span class="option-icon">💡</span>
+                  <span class="option-label">Working on Side Projects</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Are you interested in leadership roles in clubs/events?</label>
+              <div class="options-grid">
+                <label class="option-card">
+                  <input type="radio" name="leadership" value="Yes" required>
+                  <span class="option-icon">👑</span>
+                  <span class="option-label">Yes, absolutely!</span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="leadership" value="No">
+                  <span class="option-icon">👥</span>
+                  <span class="option-label">No, I prefer contributing</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation buttons -->
+          <div class="quiz-buttons">
+            <button type="button" class="btn btn-secondary" id="quiz-back-btn" disabled>Back</button>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn">Next</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ====================================================
+       MAIN DASHBOARD CONTAINER
+       ==================================================== -->
+  <div id="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 22h20L12 2zm0 3.99L18.8 19H5.2L12 5.99zM12 17c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .55.45 1 1 1zm0-8c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1z"/>
+        </svg>
+        PSGCAS <span>Hub</span>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#dashboard" class="sidebar-item active" data-tab="dashboard">
+          <!-- Home Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#map" class="sidebar-item" data-tab="map">
+          <!-- Map Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+            <line x1="8" y1="2" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+          <span>Campus Map</span>
+        </a>
+        <a href="#clubs" class="sidebar-item" data-tab="clubs">
+          <!-- Users / Clubs Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Clubs & Forums</span>
+        </a>
+        <a href="#calendar" class="sidebar-item" data-tab="calendar">
+          <!-- Calendar Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span>Freshers Timeline</span>
+        </a>
+        <a href="#peers" class="sidebar-item" data-tab="peers">
+          <!-- Message Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Peer Connect</span>
+        </a>
+        <a href="#guide" class="sidebar-item" data-tab="guide">
+          <!-- Book Open Icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>Survival Guide</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="sidebar-user-info">
+          <div class="user-avatar" id="avatar-circle">U</div>
+          <div class="user-info">
+            <span class="user-name" id="display-name">Username</span>
+            <span class="user-dept" id="display-dept">Department</span>
+          </div>
+        </div>
+        <span class="user-reset" id="reset-preference-btn">Reset Preferences</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel Area -->
+    <main class="main-content">
+      
+      <!-- Top Dashboard Header -->
+      <header class="dashboard-header">
+        <div class="welcome-section">
+          <h1>Hello, <span id="hello-name">Student</span>!</h1>
+          <p>Welcome to PSG College of Arts & Science. Here are your personalized campus recommendations.</p>
+        </div>
+        
+        <div class="quick-stats">
+          <div class="stat-tag" id="stat-residency">Status: <strong>Day Scholar</strong></div>
+          <div class="stat-tag" id="stat-goal">Goal: <strong>Placement</strong></div>
+          <div class="stat-tag">Batch: <strong>2026 - 2029</strong></div>
+        </div>
+      </header>
+
+
+      <!-- ====================================================
+           DASHBOARD TAB PANEL
+           ==================================================== -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="dashboard-grid">
+          
+          <div class="dashboard-card-section">
+            
+            <!-- Recommendations Section -->
+            <div>
+              <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                Top Recommended Clubs For You
+              </h2>
+              <div class="rec-cards-container" id="dashboard-club-recs">
+                <!-- Dynamically Populated -->
+              </div>
+            </div>
+
+            <!-- Recommended Spots Section -->
+            <div>
+              <h2 class="section-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Top Campus Spots to Check Out
+              </h2>
+              <div class="rec-cards-container" id="dashboard-spot-recs">
+                <!-- Dynamically Populated -->
+              </div>
+            </div>
+
+          </div>
+
+          <div class="dashboard-aside">
+            
+            <!-- Welcome Guide Panel -->
+            <div class="premium-card glow">
+              <h3 style="font-family: var(--font-heading); margin-bottom: 12px; font-size: 16px; color: var(--accent);">Survival Checklist</h3>
+              <div class="info-block">
+                <div class="info-block-title">📚 ID Card & Library Card</div>
+                <div class="info-block-text">Collect your ID Card from the college office. Library card forms are distributed by your class tutor.</div>
+              </div>
+              <div class="info-block">
+                <div class="info-block-title">🚌 Bus Pass / Travel</div>
+                <div class="info-block-text">Day Scholars can collect bus pass concession forms from the Administrative Office.</div>
+              </div>
+              <div class="info-block">
+                <div class="info-block-title">🍔 Canteen Timings</div>
+                <div class="info-block-text">Avoid rush hour at the Main Canteen. Try the Food Court during short breaks!</div>
+              </div>
+            </div>
+
+            <!-- College Contact Spotlight -->
+            <div class="premium-card">
+              <h3 style="font-family: var(--font-heading); margin-bottom: 15px; font-size: 16px;">Key Contacts</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+                <li style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-secondary);">Student Welfare:</span>
+                  <span style="color: var(--accent); font-weight: 500;">Block A, Ground Floor</span>
+                </li>
+                <li style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-secondary);">Hostel Office:</span>
+                  <span style="color: var(--accent); font-weight: 500;">Hostel Gate 2</span>
+                </li>
+                <li style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--text-secondary);">Admin Helpdesk:</span>
+                  <span style="color: var(--accent); font-weight: 500;">0422-4303300</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           CAMPUS MAP TAB PANEL
+           ==================================================== -->
+      <section class="tab-panel" id="tab-map">
+        <div class="map-view-layout">
+          
+          <!-- Interactive Map SVG Container -->
+          <div class="map-container">
+            <svg class="map-svg" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background Grid -->
+              <rect width="600" height="450" fill="#0f172a" rx="14" />
+              
+              <!-- Roads / Pathways -->
+              <path d="M 50,220 L 550,220" class="map-path" stroke-width="6"/>
+              <path d="M 120,50 L 120,380" class="map-path" stroke-width="4"/>
+              <path d="M 320,50 L 320,380" class="map-path" stroke-width="4"/>
+              <path d="M 480,100 L 480,380" class="map-path" stroke-width="4"/>
+
+              <!-- Central Plaza circle -->
+              <circle cx="320" cy="220" r="24" fill="#1e293b" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+              <circle cx="320" cy="220" r="4" fill="var(--accent)"/>
+
+              <!-- Buildings -->
+              <!-- GRD Administrative Block (Main) -->
+              <rect x="250" y="70" width="140" height="60" rx="6" class="map-building" id="map-grd-block" data-spot="grd-block"/>
+              <text x="320" y="105" class="map-text">GRD Admin Block</text>
+
+              <!-- Central Library -->
+              <rect x="70" y="70" width="90" height="80" rx="6" class="map-building" id="map-library" data-spot="library"/>
+              <text x="115" y="115" class="map-text">Central Library</text>
+
+              <!-- Commerce & Management Block -->
+              <rect x="70" y="270" width="110" height="70" rx="6" class="map-building" id="map-commerce-block" data-spot="commerce-block"/>
+              <text x="125" y="310" class="map-text">Commerce Block</text>
+
+              <!-- Science & Biotech Block -->
+              <rect x="230" y="280" width="100" height="65" rx="6" class="map-building" id="map-science-block" data-spot="science-block"/>
+              <text x="280" y="315" class="map-text">Science Block</text>
+
+              <!-- GRD Memorial Auditorium -->
+              <polygon points="350,270 410,270 440,310 410,350 350,350 320,310" class="map-building" id="map-auditorium" data-spot="auditorium"/>
+              <text x="380" y="315" class="map-text">GRD Auditorium</text>
+
+              <!-- Indoor Stadium & Playgrounds -->
+              <rect x="440" y="50" width="110" height="120" rx="6" fill="#14532d" class="map-building" id="map-stadium" data-spot="stadium"/>
+              <text x="495" y="115" class="map-text">Indoor Stadium</text>
+
+              <!-- Food Court & Cafeteria -->
+              <circle cx="480" cy="240" r="30" class="map-building" id="map-food-court" data-spot="food-court"/>
+              <text x="480" y="245" class="map-text">Food Court</text>
+
+              <!-- Hostel Blocks (Boys & Girls) -->
+              <rect x="420" y="320" width="110" height="75" rx="6" class="map-building" id="map-hostels" data-spot="hostels"/>
+              <text x="475" y="360" class="map-text">Hostel Blocks</text>
+
+              <!-- Info Hotspots (SVG circles that pulse) -->
+              <g class="map-landmark" data-spot="library">
+                <circle cx="115" cy="130" r="6" class="map-landmark-glow"/>
+              </g>
+              <g class="map-landmark" data-spot="food-court">
+                <circle cx="480" cy="240" r="6" class="map-landmark-glow"/>
+              </g>
+            </svg>
+            <div style="position: absolute; bottom: 15px; left: 20px; font-size: 11px; color: var(--text-muted);">
+              💡 Click on any building to view info & insider tips
+            </div>
+          </div>
+
+          <!-- Spot Details Sidebar -->
+          <div class="map-detail-panel">
+            <div class="spot-detail-card" id="map-detail-card">
+              <div class="spot-image-placeholder" id="spot-image">PSGCAS CAMPUS</div>
+              <h3 class="spot-title" id="spot-title">Select a Building</h3>
+              
+              <ul class="spot-info-list">
+                <li class="spot-info-item">
+                  <span class="spot-info-label">Location:</span>
+                  <span class="spot-info-value" id="spot-location">-</span>
+                </li>
+                <li class="spot-info-item">
+                  <span class="spot-info-label">Timings:</span>
+                  <span class="spot-info-value" id="spot-timings">-</span>
+                </li>
+                <li class="spot-info-item">
+                  <span class="spot-info-label">Main Utility:</span>
+                  <span class="spot-info-value" id="spot-utility">-</span>
+                </li>
+              </ul>
+
+              <div class="spot-tip-box" id="spot-tip-container">
+                <strong>💡 Insider Campus Tip</strong>
+                <span id="spot-tip">Click any building on the map schematic to reveal its detail profile, office timings, location, and customized student survival tips.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           CLUBS & FORUMS TAB PANEL
+           ==================================================== -->
+      <section class="tab-panel" id="tab-clubs">
+        <div class="dashboard-header" style="border: none; margin-bottom: 20px; padding-bottom: 0;">
+          <div class="welcome-section">
+            <h2>Campus Clubs & Societies</h2>
+            <p>Develop skills, build networks, and engage in campus activities at PSGCAS.</p>
+          </div>
+          
+          <div class="search-container">
+            <!-- Search Icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" class="search-input" id="club-search-input" placeholder="Search clubs (e.g. Coding, Music)...">
+          </div>
+        </div>
+
+        <!-- Filter category tags -->
+        <div class="filter-tabs" id="club-filters">
+          <div class="filter-tab active" data-filter="all">All Clubs</div>
+          <div class="filter-tab" data-filter="Technical">Technical & Coding</div>
+          <div class="filter-tab" data-filter="Cultural">Culturals & Arts</div>
+          <div class="filter-tab" data-filter="Service">Social Service</div>
+          <div class="filter-tab" data-filter="Special">Special Interest</div>
+        </div>
+
+        <div class="clubs-grid" id="clubs-grid-container">
+          <!-- Dynamically Populated with Cards -->
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           FRESHERS TIMELINE TAB PANEL
+           ==================================================== -->
+      <section class="tab-panel" id="tab-calendar">
+        <div class="calendar-layout">
+          
+          <div>
+            <h2 class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Upcoming Induction & Welcome Events
+            </h2>
+            
+            <div class="timeline-container" id="timeline-events-container">
+              <!-- Dynamically Populated with Events -->
+            </div>
+          </div>
+
+          <!-- My Schedule Panel -->
+          <div>
+            <div class="premium-card" style="position: sticky; top: 30px;">
+              <h3 style="font-family: var(--font-heading); margin-bottom: 20px; color: var(--accent); display: flex; align-items: center; gap: 8px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                My Saved Events
+              </h3>
+              
+              <div class="schedule-list" id="saved-schedule-list">
+                <div style="text-align: center; color: var(--text-muted); font-size: 13px; padding: 20px 0;">
+                  No events added to your schedule yet. Click 'RSVP' on events to save them here!
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           PEER CONNECT TAB PANEL
+           ==================================================== -->
+      <section class="tab-panel" id="tab-peers">
+        <div class="peers-view-layout">
+          
+          <!-- Peers List Panel -->
+          <div class="peers-list-panel">
+            <div class="peers-search">
+              <h3 style="font-family: var(--font-heading); font-size: 15px; margin-bottom: 10px;">Recommended Freshers</h3>
+              <div style="display: flex; gap: 8px;">
+                <button class="filter-tab active" id="peer-filter-all" style="font-size: 11px; padding: 6px 12px;">All Matches</button>
+                <button class="filter-tab" id="peer-filter-dept" style="font-size: 11px; padding: 6px 12px;">Same Dept</button>
+              </div>
+            </div>
+            
+            <div class="peers-cards-scrollable" id="peers-list-container">
+              <!-- Dynamically Populated -->
+            </div>
+          </div>
+
+          <!-- Chat Simulator Screen -->
+          <div class="chat-simulator-panel">
+            <header class="chat-header">
+              <div class="chat-user-details">
+                <div class="peer-avatar" id="chat-peer-avatar" style="width: 38px; height: 38px; font-size: 14px;">?</div>
+                <div>
+                  <h4 style="font-family: var(--font-heading); font-size: 14px;" id="chat-peer-name">Select a peer</h4>
+                  <span style="font-size: 11px; color: var(--text-muted);" id="chat-peer-dept">-</span>
+                </div>
+              </div>
+              <span class="rec-card-badge" id="chat-peer-match-badge">0% Match</span>
+            </header>
+
+            <div class="chat-messages-area" id="chat-messages-box">
+              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--text-muted); text-align: center; padding: 20px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48" style="margin-bottom: 12px; stroke: var(--text-muted);">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <p style="font-size: 14px; font-weight: 500;">Start a Conversation</p>
+                <p style="font-size: 12px; margin-top: 4px;">Click on any classmate on the left to start a simulator chat and find study groups!</p>
+              </div>
+            </div>
+
+            <div class="chat-input-area" id="chat-input-container" style="display: none;">
+              <div class="chat-suggestion-prompts" id="chat-prompts-container">
+                <!-- Suggested options -->
+              </div>
+              <div class="chat-input-row">
+                <input type="text" class="text-input" style="padding: 10px 14px; font-size: 13px;" id="chat-typed-input" placeholder="Type a message or select a prompt..." readonly>
+                <button class="btn btn-primary" style="padding: 10px 20px; font-size: 13px; flex-grow: 0;" id="chat-send-btn">Send</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ====================================================
+           SURVIVAL GUIDE TAB PANEL
+           ==================================================== -->
+      <section class="tab-panel" id="tab-guide">
+        <div class="guide-layout">
+          
+          <aside class="guide-categories-menu">
+            <button class="guide-category-btn active" data-category="academics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+              Academics
+            </button>
+            <button class="guide-category-btn" data-category="facilities">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+              Facilities
+            </button>
+            <button class="guide-category-btn" data-category="regulations">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Rules
+            </button>
+            <button class="guide-category-btn" data-category="lifestyle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M12 8v4l3 3"/></svg>
+              Campus Life
+            </button>
+          </aside>
+
+          <div class="guide-content-panel" id="guide-faqs-container">
+            <!-- Dynamically Populated with Accordions -->
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ====================================================
+       GENERIC DETAIL MODAL (CLUBS/INFO)
+       ==================================================== -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h3 class="modal-title" id="modal-title">Club Details</h3>
+        <button class="modal-close-btn" id="modal-close-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </header>
+      
+      <div class="modal-body" id="modal-body-content">
+        <!-- Content gets loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
